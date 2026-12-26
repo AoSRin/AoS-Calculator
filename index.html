@@ -21,7 +21,7 @@ main{max-width:1200px;margin:auto;padding:28px 18px 60px}.brand{text-align:cente
 </section>
 <section id="shaman" class="panel">
 <div class="intro"><div><h2>Shaman Gear Calculator</h2><p>Select a starting tier and target tier for each equipment piece.</p></div><div class="summary"><div class="metric"></div></div></div>
-<div class="card"><h3>Equipment upgrade ranges</h3><div class="table-wrap"><table id="shamanTable"><thead><tr><th>Shaman equipment</th><th>Start upgrade</th><th>Until</th><th>Downwool</th><th>Rawhide</th><th>Flintstone</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="resource-grid"><div class="resource"><span>Total Downwool</span><strong id="downTotal">0</strong></div><div class="resource"><span>Total Rawhide</span><strong id="rawTotal">0</strong></div><div class="resource"><span>Total Flintstone</span><strong id="flintTotal">0</strong></div></div><div class="actions"><button class="reset" id="shamanReset">Reset shaman levels</button></div><p class="hint">Material requirements use the values in the workbook's Downwool, Rawhide, and Flintstone tier tables. The selected starting tier is excluded; the target tier is included.</p></div>
+<div class="card"><h3>Equipment Upgrade</h3><div class="table-wrap"><table id="shamanTable"><thead><tr><th>Shaman equipment</th><th>Start upgrade</th><th>Until</th><th>Downwool</th><th>Rawhide</th><th>Flintstone</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="resource-grid"><div class="resource"><span>Total Downwool</span><strong id="downTotal">0</strong></div><div class="resource"><span>Total Rawhide</span><strong id="rawTotal">0</strong></div><div class="resource"><span>Total Flintstone</span><strong id="flintTotal">0</strong></div></div><div class="actions"><button class="reset" id="shamanReset">Reset shaman levels</button></div><p class="hint">Material requirements use the values in the workbook's Downwool, Rawhide, and Flintstone tier tables. The selected starting tier is excluded; the target tier is included.</p></div>
 </section>
 </main>
 <script>
@@ -34,7 +34,7 @@ const material={
 const heroes=["Aros(vip)","Pyron(vip)","Volkan(s2)","Bjora(s1)","Mordrak(s1)","Wren(s2)","Ignia(s1)","Faela(s1)","Glacia(s2)","Bragor(s1)"];
 const slots=["Helm","Gloves","Boots","Belt"];
 const levels=Array.from({ length: 10 }, (_, i) => i+1);
-console.log(numbers[0]);
+ console.log(numbers[0]);
 const $=id=>document.getElementById(id);
 function makeSelect(options,cls,label){let s=document.createElement("select");s.className=cls;s.setAttribute("aria-label",label);s.innerHTML='<option value="">—</option>'+options.map((x,i)=>`<option value="${i}">${x}</option>`).join("");return s}
 function heroCost(start,end){if(start===""||end===""||Number(start)>Number(end))return 0;let n=0;for(let i=Number(start)+1;i<=Number(end);i++)n+=i*10;return n}
