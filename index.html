@@ -33,7 +33,7 @@ const material={
 };
 const heroes=["Aros(vip)","Pyron(vip)","Volkan(s2)","Bjora(s1)","Mordrak(s1)","Wren(s2)","Ignia(s1)","Faela(s1)","Glacia(s2)","Bragor(s1)"];
 const slots=["Helm","Gloves","Boots","Belt"];
-const levels=Array.from({ length: 10 }, (_, index) => index);
+const levels=Array.from({ length: 10 }, (_, i) => i+1);
 console.log(numbers[0]);
 const $=id=>document.getElementById(id);
 function makeSelect(options,cls,label){let s=document.createElement("select");s.className=cls;s.setAttribute("aria-label",label);s.innerHTML='<option value="">—</option>'+options.map((x,i)=>`<option value="${i}">${x}</option>`).join("");return s}
