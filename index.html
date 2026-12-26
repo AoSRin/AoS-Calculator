@@ -17,7 +17,7 @@ main{max-width:1200px;margin:auto;padding:28px 18px 60px}.brand{text-align:cente
 <nav class="tabs" aria-label="Calculator tabs"><button class="tab active" data-tab="hero">Hero Gear Hammering</button><button class="tab" data-tab="shaman">Shaman Gear Calculator</button></nav>
 <section id="hero" class="panel active">
 <div class="intro"><div><h2>Hero Gear Hammering</h2><p>Choose target levels for each hero gear slot.</p></div><div class="summary"><div class="metric"><span>Total hammers needed</span><strong id="heroTotal">0</strong></div></div></div>
-<div class="card"><h3>Hero upgrade levels</h3><div class="table-wrap"><table id="heroTable"><thead><tr><th>Hero</th><th colspan="4">Next level</th><th colspan="4">Target level</th><th>Hammers</th></tr><tr><th></th><th>Helm</th><th>Gloves</th><th>Boots</th><th>Belt</th><th>Helm</th><th>Gloves</th><th>Boots</th><th>Belt</th><th></th></tr></thead><tbody></tbody></table></div><div class="actions"><button class="reset" id="heroReset">Reset hero levels</button></div><p class="hint">Hammer requirement follows the workbook's level table: each level has a cumulative value of 10 × level, and the current level is excluded from the upgrade sum.</p></div>
+<div class="card"><h3>Hero upgrade levels</h3><div class="table-wrap"><table id="heroTable"><thead><tr><th>Hero</th><th colspan="4">Current level</th><th colspan="4">Target level</th><th>Hammers</th></tr><tr><th></th><th>Helm</th><th>Gloves</th><th>Boots</th><th>Belt</th><th>Helm</th><th>Gloves</th><th>Boots</th><th>Belt</th><th></th></tr></thead><tbody></tbody></table></div><div class="actions"><button class="reset" id="heroReset">Reset hero levels</button></div><p class="hint">Hammer requirement follows the workbook's level table: each level has a cumulative value of 10 × level, and the current level is excluded from the upgrade sum.</p></div>
 </section>
 <section id="shaman" class="panel">
 <div class="intro"><div><h2>Shaman Gear Calculator</h2><p>Select a starting tier and target tier for each equipment piece.</p></div><div class="summary"><div class="metric"></div></div></div>
@@ -33,7 +33,7 @@ const material={
 };
 const heroes=["Aros(vip)","Pyron(vip)","Volkan(s2)","Bjora(s1)","Mordrak(s1)","Wren(s2)","Ignia(s1)","Faela(s1)","Glacia(s2)","Bragor(s1)"];
 const slots=["Helm","Gloves","Boots","Belt"];
-const levels=Array.from({length:10},(_,i)=>i+1);
+const levels=Array.from({length:10},(0,i)=>i+1);
 const $=id=>document.getElementById(id);
 function makeSelect(options,cls,label){let s=document.createElement("select");s.className=cls;s.setAttribute("aria-label",label);s.innerHTML='<option value="">—</option>'+options.map((x,i)=>`<option value="${i}">${x}</option>`).join("");return s}
 function heroCost(start,end){if(start===""||end===""||Number(start)>Number(end))return 0;let n=0;for(let i=Number(start)+1;i<=Number(end);i++)n+=i*10;return n}
